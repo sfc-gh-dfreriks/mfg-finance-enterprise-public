@@ -1,0 +1,124 @@
+{
+  "pages": {
+    "overview": {
+      "topic": "overview",
+      "suggestions": [
+        "What are group revenue, gross margin, EBITDA and net income by entity after intercompany elimination?",
+        "Which entity drags the group margin down, and why?"
+      ]
+    },
+    "income-statement": {
+      "topic": "overview",
+      "suggestions": [
+        "Walk me from group revenue to net income: where does the margin go?",
+        "How much intercompany profit is eliminated, and why?"
+      ]
+    },
+    "profitability": {
+      "topic": "profitability",
+      "suggestions": [
+        "Which segments, products and customers make or lose margin?",
+        "How much is purchase price variance costing us since March 2026?"
+      ]
+    },
+    "plan": {
+      "topic": "plan",
+      "suggestions": [
+        "How accurate and biased is each forecast version (MAPE)?",
+        "Where are actuals furthest from budget?"
+      ]
+    },
+    "balance-sheet": {
+      "topic": "balance-sheet",
+      "suggestions": [
+        "How healthy is the balance sheet per entity and for the group?",
+        "Which entity has the weakest ROE and liquidity?"
+      ]
+    },
+    "bs-statement": {
+      "topic": "balance-sheet",
+      "suggestions": [
+        "Summarise the group balance sheet: what changed since the prior year-end?",
+        "Which entity has the weakest liquidity?"
+      ]
+    },
+    "working-capital": {
+      "topic": "working-capital",
+      "suggestions": [
+        "Where is cash tied up in working capital, and which entities are worsening?",
+        "Which customers are deteriorating in credit while their DSO and overdue AR grow?"
+      ]
+    },
+    "cash": {
+      "topic": "cash",
+      "suggestions": [
+        "Does the bank agree with the books, and what explains the difference?",
+        "What is our liquidity per entity?"
+      ]
+    },
+    "fx": {
+      "topic": "fx",
+      "suggestions": [
+        "How much did BRL and MXN translation move group equity?",
+        "Where is our open FX exposure?"
+      ]
+    },
+    "close": {
+      "topic": "close",
+      "suggestions": [
+        "Which entity closes slowest and relies most on manual journal entries?",
+        "Which reconciliations carry unexplained differences, and which control deficiency caused an audit adjustment?"
+      ]
+    },
+    "intercompany": {
+      "topic": "intercompany",
+      "suggestions": [
+        "Which intercompany balances do not match, and why?",
+        "What should we book to clear the October mismatch?"
+      ]
+    },
+    "tax-expense": {
+      "topic": "tax-expense",
+      "suggestions": [
+        "Where does SAP output tax differ from the tax engine?",
+        "Which entities have the most T&E policy exceptions?"
+      ]
+    },
+    "data-sources": {
+      "topic": "sources",
+      "suggestions": [
+        "Which canonical objects does each source supply, and what is missing under SAP BDC?",
+        "What do the non-SAP finance systems add that SAP cannot?"
+      ]
+    },
+    "subledger": {
+      "topic": "subledger",
+      "suggestions": [
+        "Which subledgers do not tie to the GL at 31 October 2026, and what causes each break?",
+        "Why do the S/4HANA entities tie by design while BR01 and CA01 break?",
+        "What must be posted to clear the DE01 lease and US01 revenue differences?",
+        "Which customers drive overdue receivables, and how old are they?"
+      ]
+    },
+    "general-ledger": {
+      "topic": "journals",
+      "suggestions": [
+        "Which close exceptions are open at 31 October 2026, and which SAP transaction resolves each?",
+        "Where is the gap in the BR01 2026 document number range, and which document was posted out of order?",
+        "Which SAP components and business transactions carry the most manual journal entries in October 2026?",
+        "Which account determination rules point to accounts that are not in the chart of accounts?"
+      ]
+    }
+  },
+  "askCortexPage": {
+    "topic": "general",
+    "suggestions": [
+      "What should finance fix first across the group, and why?",
+      "What is the intercompany mismatch between MX01 and US01 in October 2026?",
+      "Which entity closes slowest and has the most manual journal entries?",
+      "How much did currency translation move BR01 and MX01 equity between March and June 2026?",
+      "Which subledger breaks are open at 31 October 2026, and what should we post?",
+      "Which journal entry document numbers are missing in BR01, and what should audit check?"
+    ]
+  }
+}
