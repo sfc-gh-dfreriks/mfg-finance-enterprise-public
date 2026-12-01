@@ -1,0 +1,7 @@
+version: 2
+secret:
+  # Baked drill-down row IDs are base64 JSON starting {"k": -> "eyJrIjoi",
+  # which matches the legacy Grafana API key prefix. Not secrets.
+  ignored_paths:
+    - "public/data/api/**"
+    - "dist/**"
