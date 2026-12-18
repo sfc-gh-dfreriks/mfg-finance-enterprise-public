@@ -45,11 +45,19 @@ export default function SnowflakeOntology() {
     <div className="space-y-5">
       <div className="flex flex-wrap items-center gap-2 rounded-lg border border-sky-200 bg-sky-50/60 px-4 py-3 text-sm text-slate-600">
         <SourceBadge source="native" />
-        <span>
-          Screenshots from <b>Snowsight → Horizon Catalog → Business Ontology</b>, the native Snowflake
-          feature. The Ontology page renders the same domain inside the app; this page shows where it is
-          defined, approved and audited. Click any image to enlarge it.
-        </span>
+        {missing.size < SHOTS.length ? (
+          <span>
+            Screenshots from <b>Snowsight → Horizon Catalog → Business Ontology</b>, the native Snowflake
+            feature. The Ontology page renders the same domain inside the app; this page shows where it is
+            defined, approved and audited. Click any image to enlarge it.
+          </span>
+        ) : (
+          <span>
+            The domain is defined, approved and audited in <b>Snowsight → Horizon Catalog → Business Ontology</b>,
+            the native Snowflake feature; the Ontology page renders the same domain inside the app. Below: what the
+            Cortex Agent does differently once it can search it.
+          </span>
+        )}
       </div>
 
       {SHOTS.filter((s) => !missing.has(s.file)).map((s, i) => (
