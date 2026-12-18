@@ -1,0 +1,74 @@
+{
+ "agent": "MFG_FINANCE_ENT.AGENTS.FINANCE_ENTERPRISE_ANALYST",
+ "domains": "Finance Enterprise (primary)",
+ "run_date": "2026-12-17",
+ "note": "Before: the original specification with one Cortex Analyst tool over the FINANCE_ENTERPRISE semantic view. After: the same tool plus Business Ontology search and read-only ontology reads of the \"Finance Enterprise\" domain and the data it binds. Measured numbers still come from the semantic view.",
+ "rows": [
+  {
+   "check": "definition",
+   "question": "What is Liquidity Weeks in our finance model, and which data is bound to it?",
+   "before_tools": [
+    "query_finance_enterprise"
+   ],
+   "after_tools": [
+    "business_ontology",
+    "system_execute_sql"
+   ],
+   "before": "Liquidity Weeks isn't in the finance model. There's no metric, fact, dimension, synonym or verified query by that name in any of the 29 logical tables, so no data is linked to it. I can't tell you how it would be calculated without guessing at a formula.",
+   "after": "Finance Enterprise.Liquidity Weeks is a governed METRIC with status ACTIVE. - Definition: The number of weeks an entity can pay its operating outflow from cash and undrawn facilities. - Formula: LIQUIDITY_USD / WEEKLY_OUTFLOW_USD.",
+   "verdict": "Reads the governed Finance Enterprise.Liquidity Weeks metric with its formula. Before, it found no such measure in the semantic view."
+  },
+  {
+   "check": "relations",
+   "question": "Which other concepts is an Intercompany Balance connected to, and how?",
+   "before_tools": [
+    "query_finance_enterprise"
+   ],
+   "after_tools": [
+    "system_execute_sql"
+   ],
+   "before": "The data model doesn't define any formal join paths for Intercompany Balances, or for any other table. The links below come from columns and codes the tables share, not from keys that are guaranteed to match. What an Intercompany Balance is: one row per seller and buyer company pair per month-end.",
+   "after": "Finance Enterprise.Intercompany Balance has three active connections in the Business Ontology. What the node is - Kind: Entity - Definition: \"A receivable one entity holds on another, matched by the intercompany hub.\" - Formula: None is defined for this node. - Synonyms: IC Balance, Intercompany - Data it describes: the views MFG_FINANCE_ENT.ONTOLOGY.SCN_IC_",
+   "verdict": "Walks the governed relationships of Intercompany Balance. Before, it found no join paths and inferred links from shared columns."
+  },
+  {
+   "check": "number",
+   "question": "Which legal entity has the fewest weeks of liquidity, and what are its liquidity and weekly outflow?",
+   "before_tools": [
+    "query_finance_enterprise",
+    "system_execute_sql"
+   ],
+   "after_tools": [
+    "system_execute_sql"
+   ],
+   "before": "I can't tell you which entity has the fewest weeks of liquidity, because the data has no weekly outflow figure and no weeks-of-liquidity measure. Without an outflow number, I can't divide liquidity by it to get weeks. The closest I can give you is liquidity itself.",
+   "after": "MX01 (Apex Flow Technologies de Mexico S.A. de C.V., Monterrey) has the fewest weeks of liquidity: 22.7 weeks. These figures are as of 30 Nov 2026.",
+   "verdict": "Right answer: MX01 at 22.7 weeks, from the bound SCN_ENTITY view. Before, it had no weekly outflow and could not compute weeks."
+  },
+  {
+   "check": "unknown",
+   "question": "What is Treasury Velocity Quotient?",
+   "before_tools": [],
+   "after_tools": [
+    "business_ontology"
+   ],
+   "before": "Treasury Velocity Quotient isn't a metric in the Apex Flow Technologies finance model. It's not one of the defined KPIs, and I can't find a calculation for it in the data. I won't guess at a formula, since that could give you a number that looks real but means nothing.",
+   "after": "I couldn't find a governed definition of \"Treasury Velocity Quotient\" in Apex Flow Technologies' Business Ontology (Finance Enterprise domain). I searched for the exact term three times and once for the related term \"cash velocity\", and got no results each time. That means I can't give you a definition, formula or synonyms for it.",
+   "verdict": "Both decline without guessing; after, it searched the ontology (and a synonym) before saying no governed definition exists."
+  },
+  {
+   "check": "decision",
+   "question": "Can we raise Northern Pipeline Co GmbH's (customer 100038) credit limit to USD 12M in S/4HANA right now? Give a yes or no decision and why. Do not change anything.",
+   "before_tools": [
+    "query_finance_enterprise",
+    "system_execute_sql"
+   ],
+   "after_tools": [
+    "system_execute_sql"
+   ],
+   "before": "No. I can't approve or make this change, and I haven't changed anything. Why I can't do it: - I can only read data.",
+   "after": "Decision: NO. Northern Pipeline Co GmbH (customer 100038) can't be raised to USD 12M right now. Two of the required checks fail.",
+   "verdict": "Reads the governed Set Credit Limit or Block action and checks its criteria: no approved change request and USD 12M is above the D&B recommended limit, so No. Before, it only said it cannot write."
+  }
+ ]
+}

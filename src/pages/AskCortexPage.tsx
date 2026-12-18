@@ -12,7 +12,7 @@ export default function AskCortexPage() {
           <Sparkles className="h-4 w-4" /> Cortex finance analysis (Cortex Agent FINANCE_ENTERPRISE_ANALYST)
         </div>
         <p className="mt-1 text-sm text-gray-600">
-          Ask a question across P&L and profitability, plan vs actual, balance sheet, working capital, cash, FX, close and controls, intercompany, tax and T&E. The Cortex Agent answers with SQL it runs on the semantic view SEMANTIC.FINANCE_ENTERPRISE over the gold marts.</p>
+          Ask a question across P&L and profitability, plan vs actual, balance sheet, working capital, cash, FX, close and controls, intercompany, tax and T&E. The Cortex Agent answers with SQL it runs on the semantic view SEMANTIC.FINANCE_ENTERPRISE over the consumption-layer marts.</p>
       </div>
       <AskCortex topic="general" label="Ask the finance analyst agent" suggestions={SUGGESTIONS} />
     </div>

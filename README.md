@@ -51,6 +51,14 @@ view, a Cortex Agent and this React app.
 - **Data Sources, Field Mapping, SAP Metadata, Sources & Lineage (dbt), Pipeline in 3D** — which source system feeds each slot, how
   native SAP fields map to the canonical model (with DDIC descriptions), and the dbt lineage.
 
+## Ontology & scenarios
+
+A governed **Finance Enterprise** Business Ontology domain (32 concepts, 4 finance Actions plus approval) and four finance shocks
+run on it: an FX move, a customer default, a liquidity squeeze and a close disruption. Each shows what it does to P&L, equity, cash,
+the debt-to-equity covenant and the close per entity, how it spreads through intercompany balances, and a mitigation plan made of
+governed S/4HANA actions (adjusting journals, credit limits and blocks, payment blocks, intercompany funding). This site ships the
+six preset scenarios and a recorded write-back example; building your own scenario and executing it need the live app.
+
 ## What the data shows
 
 January 2025 to November 2026, October 2026 the latest closed period. Group revenue USD 1.27B TTM, gross margin 35.4%, EBITDA margin 21.2%.

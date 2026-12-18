@@ -1,0 +1,1 @@
+{"available":true,"domain":"Finance Enterprise","account":"","exportedAt":"2026-12-18T03:34:53+00:00","snowsightUrl":"https://app.snowflake.com/#/data/business-ontology","counts":{"nodes":32,"relationships":41,"representations":23},"kinds":{"ENTITY":20,"ACTION":5,"METRIC":6,"DIMENSION":1},"relationshipTypes":{"IS_A":4,"ACTS_ON":5,"CUSTOM":30,"CLASSIFIES":2}}

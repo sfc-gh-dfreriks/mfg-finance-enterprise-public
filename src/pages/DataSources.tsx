@@ -98,7 +98,7 @@ export default function DataSources() {
         <div className="rounded-xl border border-sky-200 bg-gradient-to-br from-sky-50/70 via-white to-indigo-50/50 p-5 text-sm text-gray-700 shadow-sm">
           <div className="mb-1 flex items-center gap-2 font-bold text-sf-dark"><Database className="h-4 w-4" /> Choose the source system behind each instance</div>
           Each SAP instance can be read as ECC tables, S/4HANA tables, BW InfoProviders or SAP BDC data products. Each type has its own dbt staging adapter that maps
-          its native tables to one canonical model. Apply runs <code>dbt build</code> with this selection; the gold marts, semantic view, agent and every dashboard
+          its native tables to one canonical model. Apply runs <code>dbt build</code> with this selection; the consumption-layer marts, semantic view, agent and every dashboard
           then reflect it. Coverage gaps (for example, no disputes or bank lines from BW or BDC, and no carrier events from any SAP source) flow through and are shown rather than hidden.
         </div>
 
@@ -153,7 +153,7 @@ export default function DataSources() {
           {!STATIC && !NATIVE && (
             <div className="rounded-xl border border-dashed border-gray-300 bg-white/60 p-5">
               <h3 className="flex items-center gap-2 text-lg font-bold text-gray-900"><Plus className="h-4 w-4" /> Add SAP instance</h3>
-              <p className="text-xs text-gray-500">Instance SAP_&lt;NAME&gt; reads bronze schema SRC_&lt;TYPE&gt;_&lt;NAME&gt;: SAP_EMEA as S/4HANA reads SRC_S4_EMEA. Saved on Apply.</p>
+              <p className="text-xs text-gray-500">Instance SAP_&lt;NAME&gt; reads connectivity-layer schema SRC_&lt;TYPE&gt;_&lt;NAME&gt;: SAP_EMEA as S/4HANA reads SRC_S4_EMEA. Saved on Apply.</p>
               <div className="mt-4 flex flex-wrap items-center gap-2 text-xs">
                 <span className="font-mono text-gray-600">SAP_</span>
                 <input value={newSap.name} disabled={running} aria-label="New SAP instance name" placeholder="EMEA"
@@ -212,8 +212,8 @@ export default function DataSources() {
           <div className="text-sm text-gray-600">
             {STATIC ? 'Public demo: you can browse each source type and preview its native tables. Switching sources runs dbt in Snowflake, so it needs the full deployment.'
               : NATIVE ? 'Snowflake Native App: you can browse each source type and preview its native tables. Switching sources runs dbt, so it needs the full deployment.'
-              : running ? 'dbt build is running: staging adapters are unchanged; silver, gold and tests are rebuilt.'
-              : dirty ? 'Selection changed. Apply to rebuild the silver and gold layers.' : 'The dashboards reflect this selection.'}
+              : running ? 'dbt build is running: staging adapters are unchanged; the orchestration and consumption layers and tests are rebuilt.'
+              : dirty ? 'Selection changed. Apply to rebuild the orchestration and consumption layers.' : 'The dashboards reflect this selection.'}
           </div>
           {job?.status === 'done' && !running && <span className="ml-auto flex items-center gap-1 text-sm text-emerald-700"><CheckCircle2 className="h-4 w-4" />{job.summary}</span>}
           {job?.status === 'error' && <span className="ml-auto flex items-center gap-1 text-sm text-red-700"><XCircle className="h-4 w-4" />Rebuild failed</span>}
@@ -309,7 +309,7 @@ function PreviewDialog({ slot, system, onClose }: { slot: string; system: string
   );
 }
 
-/** Which tool lands this bronze schema in Snowflake. DIRECT reads the native SRC_* tables; an ELT profile reads its
+/** Which tool lands this connectivity-layer schema in Snowflake. DIRECT reads the native SRC_* tables; an ELT profile reads its
  *  landed schema through the bronze() macro (audit columns dropped, soft deletes filtered, text dates cast back). */
 function IngestionPicker({ schema, value, profiles, landed, disabled, onChange }: {
   schema: string; value: { profile: string; schema: string }; profiles: any[]; landed: any[]; disabled: boolean;
